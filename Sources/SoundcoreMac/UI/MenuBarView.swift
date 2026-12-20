@@ -233,8 +233,12 @@ struct AppSettingsView: View {
                         .rotationEffect(.degrees(-6))
                         .accessibilityLabel(localized("Kyōmei, resonance"))
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("\(Brand.name) \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
-                            .font(.headline)
+                        if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+                           let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String {
+                            Text(verbatim: "\(Brand.name) v\(version)-ko.\(build)").font(.headline)
+                        } else {
+                            Text(Brand.name).font(.headline)
+                        }
                         Text(localized.name(Brand.tagline)).foregroundStyle(.secondary)
                         Text(localized("Open source by \(Brand.organization).")).foregroundStyle(.secondary)
                     }

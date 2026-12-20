@@ -26,6 +26,7 @@ trap cleanup EXIT
 
 echo "▸ Staging…"
 ditto "$APP" "$STAGING/Kyomei.app"
+cp "$ROOT/LICENSE" "$STAGING/LICENSE.txt"
 ln -s /Applications "$STAGING/Applications"
 
 echo "▸ Creating $(basename "$DMG")…"
