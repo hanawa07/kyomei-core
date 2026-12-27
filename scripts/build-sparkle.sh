@@ -19,6 +19,7 @@ fetch_archive "$archive" \
 rm -rf build/sparkle
 mkdir build/sparkle
 tar -xf "$archive" -C build/sparkle Sparkle.framework bin LICENSE
+if [[ "${1:-}" == --tools-only ]]; then exit 0; fi
 
 frameworks="$PWD/build/sparkle"
 if [[ "${CODESIGN_IDENTITY:--}" == "-" ]]; then
